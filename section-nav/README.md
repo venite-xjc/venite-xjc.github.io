@@ -1,7 +1,7 @@
 # Section navigation
 
 `<section-nav>` adds a fixed table of contents for About, News, Research,
-Projects and Honors. The homepage only imports the stylesheet/module,
+Projects, Honors and Interests. The homepage only imports the stylesheet/module,
 inserts the custom element and supplies stable IDs on section containers.
 
 - At 1100px and above, the navigation sits to the left of the existing 800px page.

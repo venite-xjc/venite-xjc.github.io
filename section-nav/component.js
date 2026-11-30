@@ -4,6 +4,7 @@ const SECTIONS = [
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
   { id: 'honors', label: 'Honors' },
+  { id: 'interests', label: 'Interests' },
 ];
 
 class SectionNav extends HTMLElement {

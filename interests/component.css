@@ -1,0 +1,16 @@
+homepage-interests {
+  display: block;
+}
+
+.interests-section p {
+  margin: 10px 0 0;
+  text-wrap: pretty;
+}
+
+.interests-section p + p {
+  margin-top: 12px;
+}
+
+.interests-section .personal-best {
+  white-space: nowrap;
+}
