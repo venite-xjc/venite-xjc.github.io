@@ -13,7 +13,7 @@ class HomepageInterests extends HTMLElement {
             2025 Nanjing Half Marathon) and badminton, and I trained in 10&nbsp;m air pistol shooting for three years.</p>
         </div>
         <div data-lang-panel="zh" hidden>
-          <p>我喜欢探寻野外，例如摄影、短线徒步、越野跑（ITRA 表现指数 474）和登山（阶段性目标是十年内登顶慕士塔格峰）。</p>
+          <p>我喜欢户外，例如摄影、短线徒步、越野跑（ITRA 表现指数 474）和登山（阶段性目标是十年内登顶慕士塔格峰）。</p>
           <p>除此之外，我还非常喜欢半程马拉松（个人最佳 <span class="personal-best">1 小时 33 分</span>，2025 南京半程马拉松）、羽毛球，还曾经练习过三年十米气手枪。</p>
         </div>
       </section>`;

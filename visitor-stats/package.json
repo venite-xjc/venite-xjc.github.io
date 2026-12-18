@@ -7,6 +7,9 @@
     "test": "node --test worker/worker.test.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "@d3-maps/atlas": "1.0.0",
+    "d3-geo": "3.1.1",
+    "esbuild": "0.28.2",
+    "topojson-client": "3.1.0"
   }
 }

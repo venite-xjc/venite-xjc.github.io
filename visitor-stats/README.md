@@ -154,13 +154,18 @@ deployment check; local previews deliberately do not generate pageviews.
 - `tracker.js`: production-only official GoatCounter script loader.
 - `config.json`: public account code and deployed aggregate API URL; enabled.
 - `world-map.json`: projected world outlines and country-level marker anchors.
+- `regions.js`: display labels and shared land highlights for reporting regions.
+- `MAP-SOURCES.md`, `map-tools/`: boundary provenance and reproducible map generation.
 - `worker/`: independent read-only Cloudflare Worker and tests.
 
-Map geometry is Natural Earth public-domain data via `@d3-maps/atlas` 1.0.0
-(https://github.com/souljorje/d3-maps), projected with `d3-geo` 3.1.1. The 110m
-outlines and 50m country centroids are bundled as static JSON; no map-library CDN
-or geolocation API is needed by visitors. Markers represent countries/regions,
-not individual visitors' precise locations.
+Map boundaries use the PRC reference layers distributed with `ggmapcn`, with
+separate boundary types and neutral disputed areas. Natural Earth via
+`@d3-maps/atlas` 1.0.0 supplies approximate marker anchors only. Everything is
+projected with `d3-geo` 3.1.1 and bundled as static JSON; no map-library CDN or
+geolocation API is needed by visitors. Markers represent countries/regions,
+not individual visitors' precise locations. See [MAP-SOURCES.md](MAP-SOURCES.md)
+for provenance, rendering details, and the distinction between the source map's
+review identifier and this custom visualization.
 
 API: https://www.goatcounter.com/help/api
 Sessions: https://www.goatcounter.com/help/sessions

@@ -11,8 +11,13 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spac
 .body { display: grid; grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); gap: 26px; align-items: center; padding-top: 12px; }
 .map { min-width: 0; }
 svg { display: block; width: 100%; height: 150px; overflow: visible; }
-.land { fill: #e8edf1; stroke: #fff; stroke-width: .65; }
+.land { fill: #e8edf1; stroke: none; }
 .land.visited { fill: #d4e1ed; }
+.land.neutral { fill: #fff; }
+.boundary { fill: none; stroke: #fff; stroke-width: .65; pointer-events: none; }
+.boundary.maritime { stroke: #aabac9; stroke-width: 1.1; }
+.boundary.undefined, .boundary.regional { stroke: #b8c5d1; stroke-width: .65; stroke-dasharray: 2 1.5; }
+.boundary.military { stroke: #b8c5d1; stroke-width: .65; stroke-dasharray: .65 1.3; }
 .marker { fill: #7e9fbe; stroke: #fff; stroke-width: 2; }
 .halo { fill: var(--accent); opacity: .16; }
 .ranking { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }

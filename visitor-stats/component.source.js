@@ -2,11 +2,11 @@ import { startTracking } from './tracker.js';
 import configuration from './config.json';
 import geometry from './world-map.json';
 import styles from './component.css';
+import { regionName, mapRegion, mapMarkers } from './regions.js';
 
 const MAX_SAVED_AGE = 24 * 60 * 60 * 1000;
 const SVG = 'http://www.w3.org/2000/svg';
 const number = new Intl.NumberFormat('en');
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 
 async function readJSON(url) {
   const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(15000) });
@@ -59,7 +59,7 @@ class VisitorStats extends HTMLElement {
             <div class="summary"><span><strong data-total>—</strong>visits</span><span><strong data-countries>—</strong>countries / regions</span></div>
           </div>
           <div class="body">
-            <div class="map"><svg viewBox="0 0 640 288" role="img" aria-label="Visitor distribution by country"><g data-land></g><g data-markers></g></svg></div>
+            <div class="map"><svg viewBox="0 0 640 288" role="img" aria-label="Visitor distribution by country or region"><g data-land></g><g data-boundaries></g><g data-markers></g></svg></div>
             <div><ol class="ranking" aria-label="Top visitor countries"></ol><p class="message" role="status">Loading visitor statistics…</p><button type="button" class="retry" hidden>Retry</button></div>
           </div>
           <div class="footer">
@@ -72,7 +72,14 @@ class VisitorStats extends HTMLElement {
       this.geometry = geometry;
       const land = this.shadowRoot.querySelector('[data-land]');
       for (const feature of this.geometry.features) {
-        land.append(svgElement('path', { d: feature.path, class: 'land', 'data-country': feature.code }));
+        land.append(svgElement('path', { d: feature.path, class: feature.neutral ? 'land neutral' : 'land', 'data-country': feature.code }));
+      }
+      const boundaries = this.shadowRoot.querySelector('[data-boundaries]');
+      for (const boundary of this.geometry.boundaries) {
+        boundaries.append(svgElement('path', {
+          d: boundary.path,
+          class: `boundary ${boundary.type}${boundary.maritime ? ' maritime' : ''}`,
+        }));
       }
       this.hidden = false;
       const saved = this.readSaved();
@@ -127,7 +134,7 @@ class VisitorStats extends HTMLElement {
     const rows = countries.map(country => {
       const row = document.createElement('li');
       const label = document.createElement('div'); label.className = 'country-label';
-      const name = document.createElement('span'); name.textContent = regionNames.of(country.code);
+      const name = document.createElement('span'); name.textContent = regionName(country.code);
       const value = document.createElement('span'); value.textContent = number.format(country.visits);
       label.append(name, value);
       const track = document.createElement('div'); track.className = 'track'; track.setAttribute('aria-hidden','true');
@@ -139,17 +146,23 @@ class VisitorStats extends HTMLElement {
     const details = root.querySelector('details');
     details.hidden = countries.length <= 6;
     details.querySelector('summary').textContent = `Show ${Math.max(0,countries.length - 6)} more`;
-    const visits = new Map(countries.map(c => [c.code,c.visits]));
+    const visits = new Set(countries.map(c => mapRegion(c.code)));
     root.querySelectorAll('.land').forEach(el => el.classList.toggle('visited',visits.has(el.dataset.country)));
     const markers = root.querySelector('[data-markers]'); markers.replaceChildren();
-    const max = countries[0]?.visits || 1;
-    for (const country of countries) {
+    // A shared China marker avoids overlapping dots over Taiwan and the coast.
+    // The ranking above still reports every original region and visit count.
+    const mapped = mapMarkers(countries);
+    const max = Math.max(1, ...mapped.map(country => country.visits));
+    for (const country of mapped) {
       const point = this.geometry.points[country.code];
       if (!point) continue;
       const radius = 3 + 4 * Math.sqrt(country.visits / max);
       const halo = svgElement('circle',{cx:point[0],cy:point[1],r:radius*1.8,class:'halo'});
       const marker = svgElement('circle',{cx:point[0],cy:point[1],r:radius,class:'marker'});
-      const title = svgElement('title',{}); title.textContent = `${regionNames.of(country.code)}: ${number.format(country.visits)} visits`;
+      const title = svgElement('title',{}); title.textContent = `${regionName(country.code)}: ${number.format(country.visits)} visits`;
+      if (country.regions.length > 1 || country.regions[0].code !== country.code) {
+        title.textContent += ` (${country.regions.map(region => `${regionName(region.code)}: ${number.format(region.visits)}`).join('; ')})`;
+      }
       marker.append(title); markers.append(halo,marker);
     }
     const message = root.querySelector('.message');
